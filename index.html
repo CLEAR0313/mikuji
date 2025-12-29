@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026年 恋みくじ</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: "Noto Sans JP", sans-serif;
+  background: #f7f2ee;
+  display: flex;
+  justify-content: center;
+}
+
+.app {
+  max-width: 390px;
+  width: 100%;
+  padding: 24px 16px 40px;
+  text-align: center;
+}
+
+/* タイトル */
+.title {
+  font-size: 22px;
+  font-weight: bold;
+  line-height: 1.4;
+}
+.title span {
+  display: block;
+  font-size: 18px;
+  color: #c0392b;
+  margin-top: 4px;
+}
+
+/* 説明 */
+.description {
+  margin-top: 14px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* おみくじ筒 */
+.omikuji-box {
+  margin: 28px auto 20px;
+  width: 120px;
+  height: 160px;
+  background: linear-gradient(#d6a25c, #b97a3c);
+  border-radius: 12px;
+  position: relative;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.25);
+}
+.omikuji-box::before {
+  content: "";
+  position: absolute;
+  top: -28px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 44px;
+  background: #f4e5c6;
+  border-radius: 4px;
+}
+.omikuji-label {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #fff;
+  padding: 6px 10px;
+  font-weight: bold;
+  color: #c0392b;
+  border-radius: 4px;
+}
+
+/* === 結果札（添付画像再現） === */
+.fortune-card {
+  display: none;
+  margin: 0 auto 12px;
+  width: 260px;
+  height: 150px;
+  border: 3px solid #e74c3c;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  background: #fff;
+}
+
+/* 左：説明文 */
+.fortune-text {
+  padding: 12px;
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: left;
+  border-right: 2px solid #e74c3c;
+}
+
+/* 右：運勢 */
+.fortune-title {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-size: 26px;
+  font-weight: bold;
+  color: #e74c3c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 4px;
+}
+
+/* ボタン */
+button {
+  margin-top: 18px;
+  padding: 14px 30px;
+  border-radius: 30px;
+  border: none;
+  background: #333;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* プレゼント */
+.point {
+  margin-top: 8px;
+  font-weight: bold;
+  color: #c0392b;
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+  <div class="title">
+    2026年<br>
+    クリアであなたの運勢を占おう！
+    <span>恋みくじ編</span>
+  </div>
+
+  <div class="description">
+    あなたの2026年の恋愛はどうなる？<br>
+    出会いの時期・思いを寄せる相手や運命の人…<br>
+    気になるあなたの恋愛運を引いて確かめよう！
+  </div>
+
+  <div class="omikuji-box">
+    <div class="omikuji-label">おみくじ</div>
+  </div>
+
+  <!-- 結果札 -->
+  <div id="card" class="fortune-card">
+    <div id="fortuneText" class="fortune-text"></div>
+    <div id="fortuneTitle" class="fortune-title"></div>
+  </div>
+
+  <div id="point" class="point"></div>
+
+  <button onclick="draw()">おみくじを引く</button>
+
+</div>
+
+<script>
+const fortunes = [
+  {
+    title: "大吉",
+    text: "願いが叶いやすい年。自身を持って進んで良し！",
+    point: "200ptプレゼント🎁"
+  },
+  {
+    title: "中吉",
+    text: "知人、職場、趣味など人との縁が運気を高める兆し！",
+    point: "100ptプレゼント🎁"
+  },
+  {
+    title: "小吉",
+    text: "日々の小さな幸せを大切に！自然と運が寄ってくる！",
+    point: "50ptプレゼント🎁"
+  },
+  {
+    title: "吉",
+    text: "安定した流れの年。継続がカギ！",
+    point: "10ptプレゼント🎁"
+  }
+];
+
+function draw() {
+  const r = fortunes[Math.floor(Math.random() * fortunes.length)];
+
+  document.getElementById("fortuneText").textContent = r.text;
+  document.getElementById("fortuneTitle").textContent = r.title;
+  document.getElementById("point").textContent = r.point;
+
+  document.getElementById("card").style.display = "grid";
+}
+</script>
+
+</body>
+</html>
